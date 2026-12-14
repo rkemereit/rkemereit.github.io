@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Asn 12</title>
+
+ <style>
+ /* Changes the background color and font of the page */
+ body {
+ font-family: Arial;
+ background-color: lightgray;
+ padding: 20px;
+ }
+
+ /* Styles the button */
+ button {
+ padding: 10px;
+ background-color: lightblue;
+ cursor: pointer;
+ }
+
+ /* Styles each post that shows up */
+ .post {
+ background-color: white;
+ padding: 10px;
+ margin-top: 10px;
+ border: 1px solid gray;
+ }
+ </style>
+</head>
+<body>
+
+ <!-- Title of my webpage -->
+ <h1>Asn 12</h1>
+
+ <!-- Tells the user what to do -->
+ <p>Click the button to see some posts!</p>
+
+ <!-- Button that runs the getPosts function when clicked -->
+ <button onclick="getPosts()">Get Posts</button>
+
+ <!-- Shows a loading message while getting the posts -->
+ <p id="loading"></p>
+
+ <!-- Shows an error message if something goes wrong -->
+ <p id="error"></p>
+
+ <!-- This is where the posts will show up -->
+ <div id="posts"></div>
+
+ <script>
+ // This function gets the posts from the API
+ async function getPosts() {
+
+ // Shows loading and clears old posts or errors
+ document.getElementById("loading").innerText = "Loading...";
+ document.getElementById("error").innerText = "";
+ document.getElementById("posts").innerHTML = "";
+
+ try {
+ // Gets 5 posts from the API
+ let response = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
+
+ // Checks if there was a problem getting the posts
+ if (!response.ok) {
+ throw new Error("Something went wrong");
+ }
+
+ // Changes the response into JSON data
+ let data = await response.json();
+
+ // Removes the loading message
+ document.getElementById("loading").innerText = "";
+
+ // Goes through each post that we got from the API
+ for (let i = 0; i < data.length; i++) {
+
+ // Creates a new div for each post
+ let post = document.createElement("div");
+ post.className = "post";
+
+ // Creates a heading for the post title
+ let title = document.createElement("h3");
+ title.innerText = data[i].title;
+
+ // Creates a paragraph for the post description
+ let body = document.createElement("p");
+ body.innerText = data[i].body;
+
+ // Adds the title and description to the post
+ post.appendChild(title);
+ post.appendChild(body);
+
+ // Adds the post to the webpage
+ document.getElementById("posts").appendChild(post);
+ }
+
+ } catch (error) {
+ // Shows an error message if the posts couldn't load
+ document.getElementById("error").innerText = "Error loading posts. Please try again.";
+ }
+
+ // Makes sure the loading message goes away
+ document.getElementById("loading").innerText = "";
+ }
+ </script>
+
+</body>
+</html>
