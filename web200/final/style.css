@@ -132,3 +132,16 @@ button {
 #statusMsg {
   margin-top: 10px;
 }
+
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  margin-top: 4px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid goldenrod;
+  border-radius: 4px;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+}
