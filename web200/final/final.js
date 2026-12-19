@@ -66,6 +66,10 @@ function checkForm(fname, lname, email) {
   if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
     return "Enter a valid email.";
   }
+  const digits = phone.replace(/[^0-9]/g, "");
+  if (digits.length < 7) {
+    return "Enter a valid phone number.";
+  }
   return "";
 }
 
@@ -157,7 +161,7 @@ function showReceipt(orderData) {
 
   receipt.textContent =
     orderData.customer.firstName + " " + orderData.customer.lastName +
-    " (" + orderData.customer.email + ")\n" +
+    " (" + orderData.customer.email + ", " + orderData.customer.phone + ")\n" +
     "Notes: " + (orderData.comments || "None") + "\n" +
     "Total: $" + orderData.subtotal.toFixed(2) + "\n\n" ;
 
@@ -176,9 +180,10 @@ form.addEventListener("submit", (event) => {
   const fname = document.getElementById("fname").value.trim();
   const lname = document.getElementById("lname").value.trim();
   const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
   const comments = document.getElementById("comments").value.trim();
 // validates form
-  const error = checkForm(fname, lname, email);
+  const error = checkForm(fname, lname, email, phone);
   if (error !== "") {
     msg.textContent = error;
     return;
@@ -190,7 +195,8 @@ form.addEventListener("submit", (event) => {
     customer: {
       firstName: fname,
       lastName: lname,
-      email: email
+      email: email,
+      phone: phone
     },
     pizzas: order,
     comments: comments,
