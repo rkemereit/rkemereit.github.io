@@ -58,8 +58,8 @@ function getSubtotal() {
   }
   return total;
 }
-// checks if first name, last name and email are missing
-function checkForm(fname, lname, email) {
+// checks if first name, last name, email, and phone are missing
+function checkForm(fname, lname, email, phone) {
   if (fname === "" || lname === "") {
     return "Enter your first and last name.";
   }
